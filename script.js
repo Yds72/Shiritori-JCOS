@@ -48,15 +48,16 @@ let picks = [], checked = []; // jawaban tiap soal disimpan agar bisa maju mundu
 
 const countCorrect = () => questions.filter((q, i) => checked[i] && picks[i] === q.answer).length;
 
-// Sesuaikan ukuran huruf supaya isi pas di kotak tanpa scroll
+// Perbesar atau perkecil isi (zoom) supaya pas di kotak tanpa scroll.
+// Semua ukuran di CSS memakai px, jadi yang diubah adalah zoom-nya.
 function fit() {
     const box = document.querySelector("main > section:not([hidden]) .fit:not([hidden])");
     if (!box) return;
-    let size = Math.min(30, Math.max(16, window.innerWidth / 45));
-    box.style.fontSize = size + "px";
-    while (box.scrollHeight > box.clientHeight && size > 9) {
-        size -= 0.5;
-        box.style.fontSize = size + "px";
+    let skala = Math.min(30, Math.max(16, window.innerWidth / 45)) / 16;
+    box.style.zoom = skala;
+    while (box.scrollHeight > box.clientHeight && skala > 0.55) {
+        skala -= 0.03;
+        box.style.zoom = skala;
     }
 }
 
@@ -127,16 +128,16 @@ function loadQuestion() {
     $("feedback").textContent = done
         ? (picks[current] === q.answer
             ? "✔ BENAR! " + q.explain
-            : "✘ SALAH. " + q.explain + " Yang salah harus nyanyi/joget di depan! 🎤💃")
+            : "✘ SALAH. " + q.explain)
         : "";
     $("checkBtn").hidden = !!done;
     $("backQBtn").disabled = current === 0;
-    $("nextBtn").textContent = current === questions.length - 1 ? "Lihat Hasil ▶" : "Berikutnya ▶";
+    $("nextBtn").textContent = current === questions.length - 1 ? "Lihat Hasil >" : "Next >";
     fit();
 }
 
 function check() {
-    if (picks[current] === undefined) { $("feedback").textContent = "Pilih jawaban dulu, ya."; fit(); return; }
+    if (picks[current] === undefined) { $("feedback").textContent = "Pilih jawaban dahulu"; fit(); return; }
     checked[current] = true;
     loadQuestion();
 }
