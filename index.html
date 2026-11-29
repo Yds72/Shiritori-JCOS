@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiritori: Materi dan Latihan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span>SHIRI</span><span>TORI</span></h1>
+  <p class="tag">しりとり (shiritori) ・ Permainan sambung kata Jepang</p>
+  <nav class="menu" aria-label="Menu">
+    <button id="tabMateri">Materi</button>
+    <button id="tabLatihan">Latihan</button>
+  </nav>
+</header>
+
+<main>
+  <section id="menu" class="panel">
+<article class="slide fit"><h2>Apa itu Shiritori?</h2><p class="word"><span lang="ja">しりとり（尻取り）</span><br>shiritori = mengambil bagian belakang</p><p>Permainan kata dari Jepang. Arti harfiahnya <b>mengambil bagian belakang</b>.</p><p>Dimainkan bergiliran oleh <b>2 orang atau lebih</b>, untuk segala usia.</p></article>
+<article class="slide fit" hidden><h2>Cara Bermain</h2><ol><li>Pemain pertama mengucapkan sebuah kata, boleh <b>bahasa Indonesia atau Jepang</b>.</li><li>Contoh: shiritori berakhir <b>ri</b>, jadi pemain berikutnya mencari kata berawalan <b>ri</b>, misalnya <b>ringo</b> (apel).</li><li>Ringo berakhir <b>go</b>, maka kata berikutnya berawalan <b>go</b>.</li><li>Begitu seterusnya secara estafet.</li></ol></article>
+<article class="slide fit" hidden><h2>Aturan</h2><ol><li>Sambung dari <b>bunyi terakhir</b> kata sebelumnya.</li><li>Kata yang sudah disebut <b>tidak boleh diulang</b>.</li><li><b>Nama diri</b> (nama orang, tempat, dll.) tidak boleh dipakai.</li><li>Kata berakhiran <b>n</b> berarti <b>kalah</b>.</li></ol></article>
+<article class="slide fit" hidden><h2>Contoh Bahasa Jepang</h2><div class="chain" lang="ja"><span class="">りんご<small>ringo</small><small>= apel</small></span><span class="">ゴリラ<small>gorira</small><small>= gorila</small></span><span class="">らっぱ<small>rappa</small><small>= terompet</small></span><span class="">パンダ<small>panda</small><small>= panda</small></span><span class="">だちょう<small>dachou</small><small>= burung unta</small></span><span class="">うし<small>ushi</small><small>= sapi</small></span><span class="">しか<small>shika</small><small>= rusa</small></span><span class="">からす<small>karasu</small><small>= gagak</small></span><span class="">すずめ<small>suzume</small><small>= burung pipit</small></span><span class="">めだまやき<small>medamayaki</small><small>= telur mata sapi</small></span><span class="lose">きりん<small>kirin ✘</small><small>= jerapah</small></span></div><p><b>Kirin</b> berakhiran n, jadi yang menyebutnya kalah.</p></article>
+<article class="slide fit" hidden><h2>Kenapa "n" Kalah?</h2><p>Tidak ada kosakata Jepang yang diawali <b>ん (n, bunyi sengau)</b>, jadi rantai kata terputus. Kata serapan berawalan n diabaikan.</p><p>Contoh lain: きりん (kirin = jerapah), ライオン (raion = singa), みかん (mikan = jeruk).</p><div class="chain" lang="ja"><span class="">さくら<small>sakura</small><small>= bunga sakura</small></span><span class="">ラジオ<small>rajio</small><small>= radio</small></span><span class="">おにぎり<small>onigiri</small><small>= nasi kepal</small></span><span class="">りす<small>risu</small><small>= tupai</small></span><span class="">すもう<small>sumou</small><small>= sumo</small></span><span class="lose">うどん<small>udon ✘</small><small>= mi udon</small></span></div></article>
+<article class="slide fit" hidden><h2>Kata Diulang = Kalah</h2><div class="chain" lang="ja"><span class="">ねこ<small>neko</small><small>= kucing</small></span><span class="">こい<small>koi</small><small>= ikan koi</small></span><span class="">いね<small>ine</small><small>= tanaman padi</small></span><span class="lose">ねこ<small>diulang ✘</small><small>= kucing</small></span></div><p><b>Neko</b> sudah disebut di awal.</p></article>
+<article class="slide fit" hidden><h2>Contoh dari Kelas</h2><div class="chain" lang="ja"><span class="">Kita<small></small></span><span class="">Tami<small></small></span><span class="">Mitra<small></small></span><span class="">Transportasi<small></small></span><span class="">Sikat<small></small></span><span class="">Katsu<small></small></span><span class="">Suki<small></small></span><span class="">Kikir<small></small></span><span class="">Kira<small></small></span><span class="">Rama<small></small></span><span class="lose">Makan<small>kalah ✘</small></span></div><p><b>Makan</b> berakhiran n, jadi kalah.</p></article>
+<article class="slide fit" hidden><h2>Hukuman</h2><p class="word">Yang salah harus nyanyi/joget di depan! 🎤💃</p></article>
+<article class="slide fit" hidden><h2>Siap Latihan?</h2><p>Yuk latihan lewat 8 soal.</p><button class="btn" id="startBtn">Latihan ▶</button></article>
+    <div class="nav">
+      <button class="btn dark" id="prevBtn">◀ Kembali</button>
+      <span id="page"></span>
+      <button class="btn" id="forwardBtn">Maju ▶</button>
+    </div>
+    <button class="link" id="fullBtn">⛶ Layar penuh</button>
+  </section>
+
+  <section id="quiz" class="panel" hidden><div class="fit">
+    <div class="status">
+      <span id="number"></span>
+      <span id="score"></span>
+    </div>
+    <div class="bar"><div id="progress"></div></div>
+    <h2 id="question"></h2>
+    <p id="word" class="word" lang="ja"></p>
+    <div id="answers"></div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button class="btn dark" id="backQBtn">◀ Sebelumnya</button>
+      <button class="btn" id="checkBtn">Periksa Jawaban</button>
+      <button class="btn dark" id="nextBtn">Berikutnya ▶</button>
+    </div>
+  </div></section>
+
+  <section id="result" class="panel" hidden><div class="fit">
+    <h2>Hasil Latihan</h2>
+    <p id="final" class="word"></p>
+    <p id="message"></p>
+    <button class="btn dark" id="reviewBtn">◀ Lihat Soal</button>
+    <button class="btn" id="retryBtn">Latihan Lagi ↻</button>
+    <button class="btn dark" id="backBtn">Ke Materi</button>
+  </div></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
