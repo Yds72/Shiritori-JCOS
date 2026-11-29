@@ -1,3 +1,4 @@
+// Daftar soal. "answer" = nomor pilihan yang benar (mulai dari 0).
 const questions = [
     {
         text: "Kata mana yang tepat menyambung kata ini tanpa membuatmu kalah?", word: "りんご (ringo = apel)",
@@ -47,6 +48,7 @@ let picks = [], checked = []; // jawaban tiap soal disimpan agar bisa maju mundu
 
 const countCorrect = () => questions.filter((q, i) => checked[i] && picks[i] === q.answer).length;
 
+// Sesuaikan ukuran huruf supaya isi pas di kotak tanpa scroll
 function fit() {
     const box = document.querySelector("main > section:not([hidden]) .fit:not([hidden])");
     if (!box) return;
@@ -58,6 +60,7 @@ function fit() {
     }
 }
 
+// Di slide pembuka, judul ada di dalam kotak, jadi judul luar disembunyikan
 function updateLogo() {
     const onCover = !$("menu").hidden && page === 0;
     $("logo").classList.toggle("away", onCover);
