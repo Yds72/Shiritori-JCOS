@@ -756,3 +756,14 @@ input {
         padding: 4px;
     }
 }
+
+@media (hover:none) {
+    .btn:hover {
+        background: var(--red);
+        color: var(--white);
+    }
+
+    .btn.dark:hover {
+        background: var(--black);
+    }
+}
