@@ -652,3 +652,107 @@ input {
         width: min(75vw, 45vh);
     }
 }
+
+/* ===== Perapian tampilan HP ===== */
+@media (max-width:600px) {
+    body {
+        padding: 10px 14px 18px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    /* tiga menu sama lebar, tidak mentok ke tepi */
+    .menu {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 0 4px;
+    }
+
+    .menu button {
+        padding: 7px 0;
+        font-size: clamp(.8rem, 3.9vw, 1rem);
+        letter-spacing: 0;
+    }
+
+    .panel {
+        padding: 16px 12px 12px;
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, .45);
+    }
+
+    /* tombol maju mundur selalu di dalam kotak */
+    .nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 10px;
+        padding: 0 6px;
+    }
+
+    .nav .btn {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 0;
+        font-size: clamp(.85rem, 4.2vw, 1.1rem);
+        letter-spacing: 0;
+    }
+
+    .nav span {
+        font-size: .9rem;
+    }
+
+    .actions .btn {
+        flex: 1 1 40%;
+        letter-spacing: 0;
+    }
+
+    /* isi slide di tengah */
+    .slide:not([hidden]):not(.cover) {
+        display: flex;
+        flex-direction: column;
+        justify-content: safe center;
+    }
+
+    .slide>* {
+        flex-shrink: 0;
+    }
+
+    .slide>.btn {
+        align-self: center;
+    }
+
+    /* halaman QR */
+    .join-page:not([hidden]) {
+        gap: 14px;
+        padding: 0;
+    }
+
+    .join-page h2.join {
+        font-size: 1.4em;
+        border-left: 0;
+        padding: 0 0 6px;
+        margin: 0 auto .5em;
+        width: fit-content;
+        max-width: 100%;
+        border-bottom: 5px solid var(--red);
+    }
+
+    .join-text p {
+        margin: 0;
+    }
+
+    .join-page .qr {
+        width: min(100%, 45vh);
+        border-width: 6px;
+        padding: 4px;
+    }
+}
